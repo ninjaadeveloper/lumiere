@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LUMIÈRE - Premium Pakistani Fashion Brand. Discover luxury unstitched, prêt wear, and festive collections. Shop elegant designs crafted with passion.">
+    <meta name="keywords" content="Pakistani fashion, luxury clothing, unstitched fabric, pret wear, designer collection, Lumiere fashion, women clothing Pakistan">
+    <meta name="author" content="LUMIÈRE Fashion">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="LUMIÈRE - Premium Fashion">
+    <meta property="og:description" content="Discover luxury Pakistani fashion. Premium unstitched, prêt, and festive collections.">
+    <meta property="og:image" content="https://clothesbrand.vercel.app/assets/images/slider%201.jpg">
+    <meta property="og:url" content="https://lumiere-fashion.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LUMIÈRE - Premium Fashion">
+    <meta name="twitter:description" content="Discover luxury Pakistani fashion collections.">
+    
+    <title>LUMIÈRE - Premium Fashion | Luxury Pakistani Clothing</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "name": "LUMIÈRE Fashion",
+        "description": "Premium Pakistani fashion brand offering luxury unstitched, prêt wear, and festive collections.",
+        "url": "https://lumiere-fashion.com",
+        "logo": "https://lumiere-fashion.com/assets/images/logo.png",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "45-B, MM Alam Road, Gulberg III",
+            "addressLocality": "Lahore",
+            "addressCountry": "PK"
+        },
+        "priceRange": "PKR 2,500 - PKR 50,000"
+    }
+    </script>
+</head>
+<body data-page="home">
+
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-logo">LUMIÈRE</div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay">
+        <div class="search-container">
+            <div class="search-input-group">
+                <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+                <button class="search-close">&times;</button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-xl navbar-lumiere fixed-top">
+        <div class="container navbar-lumiere-container">
+            <a class="navbar-brand navbar-brand-custom" href="index.html">
+                LUMI<span>È</span>RE
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse d-none d-xl-flex justify-content-center" id="navbarNavDesktop">
+                <ul class="navbar-nav navbar-nav-lumiere">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="products.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="collections.html">Collections</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="brand.html">Brand</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="developers.html">Developers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="ai-tryon.html">AI Try-On</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="navbar-icons">
+                <button class="navbar-icon search-toggle" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="login.html" class="navbar-icon" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="navbar-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+                <!-- <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <span class="toggle-ball">☀️</span>
+                </button> -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end navbar-offcanvas" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title navbar-brand-custom" id="navbarOffcanvasLabel">LUMI<span>È</span>RE</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav navbar-nav-mobile">
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="products.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="collections.html">Collections</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="brand.html">Brand</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="contact.html">Contact</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="developers.html">Developers</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="ai-tryon.html">AI Try-On</a></li>
+            </ul>
+            <div class="navbar-mobile-actions">
+                <a href="login.html" class="btn-outline-luxury w-100 mb-2"><i class="fas fa-user me-2"></i>Account</a>
+                <a href="cart.html" class="btn-luxury w-100"><i class="fas fa-shopping-bag me-2"></i>View Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <img src="assets/images/slider 1.jpg" 
+                     alt="Summer Collection 2024" class="hero-slide-bg">
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="hero-subtitle">Summer Collection 2024</p>
+                        <h1 class="hero-title">Redefining<br>Elegance</h1>
+                        <p class="hero-description">Discover our exquisite summer collection featuring premium fabrics, intricate embroidery, and contemporary designs.</p>
+                        <div class="hero-buttons">
+                            <a href="products.html" class="hero-btn-primary">Shop Now</a>
+                            <a href="collections.html" class="hero-btn-secondary">View Collections</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <img src="assets/images/2 slider.avif" 
+                     alt="Luxury Festive Collection" class="hero-slide-bg">
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="hero-subtitle">Luxury Festive Wear</p>
+                        <h1 class="hero-title">Celebrate<br>in Style</h1>
+                        <p class="hero-description">Handcrafted luxury ensembles adorned with zardozi, pearls, and precious stone work for your special moments.</p>
+                        <div class="hero-buttons">
+                            <a href="collections.html" class="hero-btn-primary">Explore</a>
+                            <a href="brand.html" class="hero-btn-secondary">Our Story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <img src="assets/images/slider.jpg" 
+                     alt="New Arrivals" class="hero-slide-bg">
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="hero-subtitle">New Arrivals</p>
+                        <h1 class="hero-title">Timeless<br>Sophistication</h1>
+                        <p class="hero-description">Explore the latest designs that blend traditional artistry with modern aesthetics.</p>
+                        <div class="hero-buttons">
+                            <a href="products.html" class="hero-btn-primary">Discover</a>
+                            <a href="about.html" class="hero-btn-secondary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Indicators -->
+        <div class="hero-indicators">
+            <button class="hero-indicator active" aria-label="Slide 1"></button>
+            <button class="hero-indicator" aria-label="Slide 2"></button>
+            <button class="hero-indicator" aria-label="Slide 3"></button>
+        </div>
+        
+        <!-- Scroll Down -->
+        <div class="hero-scroll-down">Scroll</div>
+    </section>
+
+    <!-- Feature Banner -->
+    <section class="feature-banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-6 mb-3 mb-lg-0">
+                    <div class="feature-item" data-aos="fade-up">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <h6>Free Shipping</h6>
+                            <p>On orders above PKR 5,000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6 mb-3 mb-lg-0">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-undo"></i>
+                        <div>
+                            <h6>Easy Returns</h6>
+                            <p>30-day return policy</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <h6>Secure Payment</h6>
+                            <p>100% secure checkout</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <h6>24/7 Support</h6>
+                            <p>Dedicated customer care</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Shop by Category</h2>
+                <p>Explore our curated collections designed for every occasion</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <a href="products.html?category=unstitched" class="category-card d-block">
+                        <img src="assets/images/unstitched.webp" alt="Unstitched Collection">
+                        <div class="category-overlay">
+                            <h3>Unstitched</h3>
+                            <p>Premium fabrics for your unique style</p>
+                            <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <a href="products.html?category=pret" class="category-card d-block">
+                        <img src="assets/images/print.jpg" alt="Prêt Wear Collection">
+                        <div class="category-overlay">
+                            <h3>Prêt Wear</h3>
+                            <p>Ready-to-wear fashion for modern women</p>
+                            <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-12" data-aos="fade-up" data-aos-delay="300">
+                    <a href="products.html?category=luxury" class="category-card d-block">
+                        <img src="assets/images/luxury.webp" alt="Luxury Formals Collection">
+                        <div class="category-overlay">
+                            <h3>Luxury Formals</h3>
+                            <p>Exquisite wear for special occasions</p>
+                            <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section-padding" style="background: var(--beige);">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Featured Products</h2>
+                <p>Handpicked selections from our latest collection</p>
+            </div>
+            
+            <div class="row g-4" id="featured-products">
+                <!-- Products loaded dynamically -->
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="products.html" class="btn-luxury">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner section-padding">
+        <div class="container">
+            <div class="promo-content" data-aos="zoom-in">
+                <span class="promo-tag">Limited Time Offer</span>
+                <h2>Summer Sale <span>Up to 50% Off</span></h2>
+                <p>Don't miss out on our biggest sale of the season. Premium quality at unbeatable prices.</p>
+                <div class="promo-timer">
+                    <div class="timer-box">
+                        <span class="number" id="timer-days">07</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="timer-hours">12</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="timer-minutes">45</span>
+                        <span class="label">Minutes</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="timer-seconds">30</span>
+                        <span class="label">Seconds</span>
+                    </div>
+                </div>
+                <a href="products.html" class="btn-luxury">Shop the Sale</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Trending Now</h2>
+                <p>The most loved pieces by our customers</p>
+            </div>
+            
+            <div class="row g-4" id="trending-products">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>What Our Customers Say</h2>
+                <p>Real stories from the Lumière family</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <img src="assets/images/0.avif" 
+                             alt="Ayesha Khan" class="testimonial-avatar">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">Absolutely love the quality of Lumière fabrics. The embroidery work is exquisite and the colors are just stunning!</p>
+                        <h5 class="testimonial-name">Ayesha Khan</h5>
+                        <p class="testimonial-location">Lahore</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <img src="assets/images/3.webp" 
+                             alt="Fatima Ali" class="testimonial-avatar">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">Best online shopping experience ever! Fast delivery, amazing packaging, and the clothes are even more beautiful in person.</p>
+                        <h5 class="testimonial-name">Fatima Ali</h5>
+                        <p class="testimonial-location">Karachi</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <img src="assets/images/4.avif" 
+                             alt="Sana Mir" class="testimonial-avatar">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">The luxury collection exceeded all my expectations. The craftsmanship is impeccable. Worth every single penny spent!</p>
+                        <h5 class="testimonial-name">Sana Mir</h5>
+                        <p class="testimonial-location">Islamabad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content" data-aos="fade-up">
+                <h2>Join the Lumière Family</h2>
+                <p>Subscribe to get exclusive offers, early access to new collections, and fashion tips.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">LUMI<span>È</span>RE</div>
+                    <p class="footer-desc">Crafting elegance since 2020. We blend traditional artistry with contemporary fashion to create timeless pieces for the modern woman.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.pinterest.com/" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="https://clicktotweet.com/blog/twitter-login/" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="brand.html">Our Brand</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="developers.html">Developers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=unstitched">Unstitched</a></li>
+                        <li><a href="products.html?category=pret">Prêt Wear</a></li>
+                        <li><a href="products.html?category=luxury">Luxury</a></li>
+                        <li><a href="collections.html">Summer</a></li>
+                        <li><a href="collections.html">Winter</a></li>
+                        <li><a href="collections.html">Festive</a></li>
+                    </ul>
+                </div>
+               <div class="col-lg-4 col-md-6">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>45-B, MM Alam Road, Gulberg III,<br>Lahore, Pakistan</p>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p>+92 3101112623<br>+92 345 3177011 <br>+92 312 5215289</p>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>hiraaptech@gmail.com <br>hamnaaptech66@gmail.com  <br>feazahaltaftahiri@gmail.com </p>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 LUMIÈRE Fashion. All Rights Reserved.</p>
+                <div class="payment-icons">
+                    <span class="payment-icon-text">VISA</span>
+                    <span class="payment-icon-text">MasterCard</span>
+                    <span class="payment-icon-text">JazzCash</span>
+                    <span class="payment-icon-text">EasyPaisa</span>
+                    <span class="payment-icon-text">COD</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

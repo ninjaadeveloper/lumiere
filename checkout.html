@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure checkout at LUMIÈRE Fashion. Complete your purchase with JazzCash, EasyPaisa, or Cash on Delivery.">
+    <title>Checkout | LUMIÈRE Fashion</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+
+    <div class="page-loader"><div class="loader-content"><div class="loader-logo">LUMIÈRE</div><div class="loader-spinner"></div></div></div>
+
+    <!-- Simple Nav -->
+    <nav class="navbar navbar-lumiere border-bottom" style="position: relative;">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom" href="index.html">LUMI<span>È</span>RE</a>
+            <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-lock" style="color: var(--gold);"></i>
+                <span style="font-size: 0.85rem; color: var(--text-light);">Secure Checkout</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="section-padding" style="background: var(--beige); min-height: 80vh;">
+        <div class="container">
+            <form id="checkout-form">
+                <div class="row g-4">
+                    <!-- Left - Shipping & Payment -->
+                    <div class="col-lg-7">
+                        <!-- Shipping Info -->
+                        <div style="background: var(--white); padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 25px;">
+                            <div class="checkout-step">
+                                <span class="step-number">1</span>
+                                <span class="step-title">Shipping Information</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="auth-input" placeholder="First Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="auth-input" placeholder="Last Name" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="email" class="auth-input" placeholder="Email Address" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="tel" class="auth-input" placeholder="Phone Number (03XX-XXXXXXX)" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="text" class="auth-input" placeholder="Street Address" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="auth-input" placeholder="City" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="auth-input" required>
+                                        <option value="">Province</option>
+                                        <option>Punjab</option>
+                                        <option>Sindh</option>
+                                        <option>KPK</option>
+                                        <option>Balochistan</option>
+                                        <option>Islamabad</option>
+                                        <option>AJK</option>
+                                        <option>Gilgit-Baltistan</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="auth-input" placeholder="Postal Code">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="auth-input" rows="3" placeholder="Order Notes (optional)" style="resize: none;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div style="background: var(--white); padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                            <div class="checkout-step">
+                                <span class="step-number">2</span>
+                                <span class="step-title">Payment Method</span>
+                            </div>
+
+                            <!-- Cash on Delivery -->
+                            <div class="payment-method-card selected" data-method="cod">
+                                <div style="width: 50px; height: 35px; background: var(--beige); border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-money-bill-wave" style="color: var(--gold);"></i>
+                                </div>
+                                <div>
+                                    <h5>Cash on Delivery</h5>
+                                    <p>Pay when your order arrives</p>
+                                </div>
+                                <i class="fas fa-check-circle ms-auto" style="color: var(--gold); font-size: 1.2rem;"></i>
+                            </div>
+
+                            <!-- JazzCash -->
+                            <div class="payment-method-card" data-method="jazzcash">
+                                <div style="width: 50px; height: 35px; background: #e5002b; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: 700;">
+                                    JAZZ
+                                </div>
+                                <div>
+                                    <h5>JazzCash</h5>
+                                    <p>Pay via JazzCash mobile wallet</p>
+                                </div>
+                            </div>
+
+                            <!-- JazzCash Form -->
+                            <div class="payment-form-section" id="jazzcash-form" style="display: none;">
+                                <div style="padding: 25px; background: var(--beige); border-radius: var(--radius); margin-top: 15px; margin-bottom: 15px;">
+                                    <h6 style="margin-bottom: 15px; color: #e5002b;"><i class="fas fa-mobile-alt me-2"></i>JazzCash Payment</h6>
+                                    <input type="tel" class="payment-input" placeholder="JazzCash Number (03XX-XXXXXXX)">
+                                    <input type="text" class="payment-input" placeholder="CNIC Last 6 Digits">
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        You will receive an OTP on your JazzCash number to confirm payment.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- EasyPaisa -->
+                            <div class="payment-method-card" data-method="easypaisa">
+                                <div style="width: 50px; height: 35px; background: #36b37e; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.6rem; font-weight: 700;">
+                                    EASY
+                                </div>
+                                <div>
+                                    <h5>EasyPaisa</h5>
+                                    <p>Pay via EasyPaisa mobile wallet</p>
+                                </div>
+                            </div>
+
+                            <!-- EasyPaisa Form -->
+                            <div class="payment-form-section" id="easypaisa-form" style="display: none;">
+                                <div style="padding: 25px; background: var(--beige); border-radius: var(--radius); margin-top: 15px; margin-bottom: 15px;">
+                                    <h6 style="margin-bottom: 15px; color: #36b37e;"><i class="fas fa-mobile-alt me-2"></i>EasyPaisa Payment</h6>
+                                    <input type="tel" class="payment-input" placeholder="EasyPaisa Number (03XX-XXXXXXX)">
+                                    <input type="text" class="payment-input" placeholder="CNIC Last 6 Digits">
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        You will receive a confirmation SMS on your EasyPaisa number.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Credit/Debit Card -->
+                            <div class="payment-method-card" data-method="card">
+                                <div style="width: 50px; height: 35px; background: var(--beige); border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-credit-card" style="color: var(--gold);"></i>
+                                </div>
+                                <div>
+                                    <h5>Credit / Debit Card</h5>
+                                    <p>Visa, Mastercard, UnionPay</p>
+                                </div>
+                            </div>
+
+                            <!-- Card Form -->
+                            <div class="payment-form-section" id="card-form" style="display: none;">
+                                <div style="padding: 25px; background: var(--beige); border-radius: var(--radius); margin-top: 15px; margin-bottom: 15px;">
+                                    <h6 style="margin-bottom: 15px;"><i class="fas fa-credit-card me-2"></i>Card Details</h6>
+                                    <input type="text" class="payment-input" placeholder="Card Number" maxlength="19">
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <input type="text" class="payment-input" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" class="payment-input" placeholder="CVV" maxlength="4">
+                                        </div>
+                                    </div>
+                                    <input type="text" class="payment-input" placeholder="Cardholder Name">
+                                </div>
+                            </div>
+
+                            <!-- COD Form (default shown) -->
+                            <div class="payment-form-section" id="cod-form">
+                                <div style="padding: 20px; background: rgba(39, 174, 96, 0.1); border-radius: var(--radius); margin-top: 15px; border: 1px solid rgba(39, 174, 96, 0.2);">
+                                    <p style="font-size: 0.9rem; color: #27ae60; margin: 0;">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        No payment required now. Pay cash when your order is delivered to your doorstep.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right - Order Summary -->
+                    <div class="col-lg-5">
+                        <div class="cart-summary" style="position: sticky; top: 30px;">
+                            <h3>Order Summary</h3>
+
+                            <div id="checkout-items">
+                                <!-- Items rendered dynamically -->
+                            </div>
+
+                            <div class="summary-row" style="margin-top: 15px;">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">PKR 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="checkout-shipping">FREE</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span class="amount" id="checkout-total">PKR 0</span>
+                            </div>
+
+                            <button type="submit" class="btn-luxury w-100 mt-4" style="font-size: 1rem; padding: 16px;">
+                                <i class="fas fa-lock me-2"></i>Place Order
+                            </button>
+
+                            <div class="text-center mt-3">
+                                <div class="d-flex align-items-center justify-content-center gap-3" style="font-size: 0.8rem; color: var(--text-muted);">
+                                    <span><i class="fas fa-lock me-1"></i>SSL Secure</span>
+                                    <span><i class="fas fa-shield-alt me-1"></i>Safe Checkout</span>
+                                </div>
+                            </div>
+
+                            <a href="cart.html" class="btn-outline-luxury w-100 text-center d-block mt-3" style="font-size: 0.85rem;">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer style="background: var(--dark); color: rgba(255,255,255,0.6); padding: 25px 0; text-align: center; font-size: 0.85rem;">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 LUMIÈRE Fashion. All Rights Reserved. | <a href="contact.html" style="color: var(--gold);">Need Help?</a></p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

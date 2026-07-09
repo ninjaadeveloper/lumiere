@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel | LUMIÈRE Fashion</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin">
+
+    <div class="page-loader"><div class="loader-content"><div class="loader-logo">LUMIÈRE</div><div class="loader-spinner"></div></div></div>
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+            LUMIÈRE
+            <span>Admin Dashboard</span>
+        </div>
+
+        <nav>
+            <a href="#" class="admin-nav-link active" data-section="dashboard">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="#" class="admin-nav-link" data-section="products">
+                <i class="fas fa-box"></i> Products
+            </a>
+            <a href="#" class="admin-nav-link" data-section="orders">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </a>
+            <a href="#" class="admin-nav-link" data-section="customers">
+                <i class="fas fa-users"></i> Customers
+            </a>
+            <a href="#" class="admin-nav-link" data-section="analytics">
+                <i class="fas fa-chart-bar"></i> Analytics
+            </a>
+            <a href="#" class="admin-nav-link" data-section="settings">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </nav>
+
+        <div style="position: absolute; bottom: 20px; left: 0; right: 0; padding: 0 25px;">
+            <a href="index.html" class="admin-nav-link" style="opacity: 0.5;">
+                <i class="fas fa-external-link-alt"></i> View Store
+            </a>
+            <a href="index.html" class="admin-nav-link" id="logout-btn" style="color: #e74c3c;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Admin Main Content -->
+    <div class="admin-main">
+        <!-- Mobile Menu Toggle -->
+        <button id="admin-menu-toggle" class="d-lg-none btn btn-outline-dark mb-3 rounded-pill">
+            <i class="fas fa-bars me-2"></i>Menu
+        </button>
+
+        <!-- Dashboard Section -->
+        <div class="admin-section" id="admin-dashboard">
+            <div class="admin-header">
+                <div>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.8rem;">Dashboard</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Welcome back, Admin!</p>
+                </div>
+                <button class="btn-luxury" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="fas fa-plus me-2"></i>Add Product
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon" style="background: rgba(212, 175, 55, 0.15); color: var(--gold);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3 id="admin-total-products">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon" style="background: rgba(52, 152, 219, 0.15); color: #3498db;">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 id="admin-total-orders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon" style="background: rgba(39, 174, 96, 0.15); color: #27ae60;">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3 id="admin-total-revenue" style="font-size: 1.3rem;">PKR 0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon" style="background: rgba(155, 89, 182, 0.15); color: #9b59b6;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 id="admin-total-customers">0</h3>
+                        <p>Customers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Products Table -->
+            <div class="admin-table">
+                <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);">
+                    <h5 style="margin: 0; font-family: var(--font-heading);">All Products</h5>
+                    <button class="btn-luxury" data-bs-toggle="modal" data-bs-target="#addProductModal" style="padding: 8px 20px; font-size: 0.8rem;">
+                        <i class="fas fa-plus me-1"></i>Add New
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="admin-section" id="admin-products" style="display: none;">
+            <div class="admin-header">
+                <h2 style="font-family: var(--font-heading); font-size: 1.8rem;">Products Management</h2>
+                <button class="btn-luxury" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="fas fa-plus me-2"></i>Add Product
+                </button>
+            </div>
+            <div class="admin-table">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody-2">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="admin-section" id="admin-orders" style="display: none;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 25px;">Orders</h2>
+            <div class="admin-table">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#LUM78945</strong></td>
+                                <td>Ayesha Khan</td>
+                                <td style="font-weight: 600;">PKR 12,500</td>
+                                <td><span class="badge bg-success bg-opacity-10 text-success">Delivered</span></td>
+                                <td>2024-01-15</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#LUM78946</strong></td>
+                                <td>Fatima Ali</td>
+                                <td style="font-weight: 600;">PKR 8,900</td>
+                                <td><span class="badge bg-warning bg-opacity-10 text-warning">Shipped</span></td>
+                                <td>2024-01-16</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#LUM78947</strong></td>
+                                <td>Sana Mir</td>
+                                <td style="font-weight: 600;">PKR 45,000</td>
+                                <td><span class="badge bg-info bg-opacity-10 text-info">Processing</span></td>
+                                <td>2024-01-17</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#LUM78948</strong></td>
+                                <td>Hira Ahmed</td>
+                                <td style="font-weight: 600;">PKR 5,800</td>
+                                <td><span class="badge bg-primary bg-opacity-10 text-primary">Pending</span></td>
+                                <td>2024-01-18</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Section -->
+        <div class="admin-section" id="admin-customers" style="display: none;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 25px;">Customers</h2>
+            <div class="admin-table">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Orders</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ayesha Khan</strong></td>
+                                <td>ayesha@email.com</td>
+                                <td>2024-01-01</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fatima Ali</strong></td>
+                                <td>fatima@email.com</td>
+                                <td>2024-01-05</td>
+                                <td>3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="admin-section" id="admin-analytics" style="display: none;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 25px;">Analytics</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div style="background: var(--white); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <h5 style="margin-bottom: 20px;">Sales Overview</h5>
+                        <div style="height: 250px; background: linear-gradient(to top, rgba(212,175,55,0.1), transparent); border-radius: var(--radius); display: flex; align-items: flex-end; justify-content: space-around; padding: 20px;">
+                            <div style="width: 40px; height: 60%; background: var(--gold); border-radius: 5px 5px 0 0; opacity: 0.7;"></div>
+                            <div style="width: 40px; height: 75%; background: var(--gold); border-radius: 5px 5px 0 0; opacity: 0.8;"></div>
+                            <div style="width: 40px; height: 50%; background: var(--gold); border-radius: 5px 5px 0 0; opacity: 0.6;"></div>
+                            <div style="width: 40px; height: 90%; background: var(--gold); border-radius: 5px 5px 0 0;"></div>
+                            <div style="width: 40px; height: 70%; background: var(--gold); border-radius: 5px 5px 0 0; opacity: 0.75;"></div>
+                            <div style="width: 40px; height: 85%; background: var(--gold); border-radius: 5px 5px 0 0; opacity: 0.9;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="background: var(--white); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <h5 style="margin-bottom: 20px;">Top Categories</h5>
+                        <div style="margin-bottom: 20px;">
+                            <div class="d-flex justify-content-between mb-2"><span>Unstitched</span><span>45%</span></div>
+                            <div style="height: 8px; background: var(--beige); border-radius: 4px; overflow: hidden;">
+                                <div style="width: 45%; height: 100%; background: var(--gold); border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <div class="d-flex justify-content-between mb-2"><span>Prêt Wear</span><span>32%</span></div>
+                            <div style="height: 8px; background: var(--beige); border-radius: 4px; overflow: hidden;">
+                                <div style="width: 32%; height: 100%; background: #3498db; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between mb-2"><span>Luxury</span><span>23%</span></div>
+                            <div style="height: 8px; background: var(--beige); border-radius: 4px; overflow: hidden;">
+                                <div style="width: 23%; height: 100%; background: #9b59b6; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="admin-section" id="admin-settings" style="display: none;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 25px;">Settings</h2>
+            <div style="background: var(--white); padding: 35px; border-radius: var(--radius); border: 1px solid var(--border); max-width: 600px;">
+                <h5 style="margin-bottom: 20px;">Store Settings</h5>
+                <div class="mb-3">
+                    <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Store Name</label>
+                    <input type="text" class="auth-input" value="LUMIÈRE Fashion" style="margin-bottom: 0;">
+                </div>
+                <div class="mb-3">
+                    <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Store Email</label>
+                    <input type="email" class="auth-input" value="info@lumiere-fashion.com" style="margin-bottom: 0;">
+                </div>
+                <div class="mb-3">
+                    <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Currency</label>
+                    <select class="auth-input" style="margin-bottom: 0;">
+                        <option selected>PKR - Pakistani Rupee</option>
+                        <option>USD - US Dollar</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Free Shipping Threshold</label>
+                    <input type="number" class="auth-input" value="5000" style="margin-bottom: 0;">
+                </div>
+                <button class="btn-luxury mt-3">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade modal-luxury" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-product-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Product Name *</label>
+                                <input type="text" class="auth-input" id="prod-name" placeholder="e.g. Ethereal Rose Collection" required style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Price (PKR) *</label>
+                                <input type="number" class="auth-input" id="prod-price" placeholder="4500" required style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Original Price</label>
+                                <input type="number" class="auth-input" id="prod-original-price" placeholder="6000" style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-md-4">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Category *</label>
+                                <select class="auth-input" id="prod-category" required style="margin-bottom: 0;">
+                                    <option value="">Select Category</option>
+                                    <option value="unstitched">Unstitched</option>
+                                    <option value="pret">Prêt Wear</option>
+                                    <option value="luxury">Luxury</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Collection *</label>
+                                <select class="auth-input" id="prod-collection" required style="margin-bottom: 0;">
+                                    <option value="">Select Collection</option>
+                                    <option value="summer">Summer</option>
+                                    <option value="winter">Winter</option>
+                                    <option value="festive">Festive</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Badge</label>
+                                <select class="auth-input" id="prod-badge" style="margin-bottom: 0;">
+                                    <option value="">None</option>
+                                    <option value="New">New</option>
+                                    <option value="Sale">Sale</option>
+                                    <option value="Hot">Hot</option>
+                                    <option value="Trending">Trending</option>
+                                    <option value="Bestseller">Bestseller</option>
+                                    <option value="Luxury">Luxury</option>
+                                    <option value="Premium">Premium</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Fabric</label>
+                                <input type="text" class="auth-input" id="prod-fabric" placeholder="e.g. Premium Lawn" style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Pieces</label>
+                                <input type="number" class="auth-input" id="prod-pieces" placeholder="3" value="3" style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-12">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Image URL</label>
+                                <input type="url" class="auth-input" id="prod-image" placeholder="https://images.unsplash.com/..." style="margin-bottom: 0;">
+                            </div>
+                            <div class="col-12">
+                                <label style="font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; display: block;">Description *</label>
+                                <textarea class="auth-input" id="prod-description" rows="3" placeholder="Product description..." required style="margin-bottom: 0; resize: none;"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-4 d-flex gap-3">
+                            <button type="submit" class="btn-luxury">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </button>
+                            <button type="button" class="btn-outline-luxury" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
