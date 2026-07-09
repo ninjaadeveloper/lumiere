@@ -12,17 +12,13 @@ const LIVE_API_BASE = '';
 
 function getTryonApiUrl() {
   const { hostname, port } = window.location;
-  const isLocal = hostname === 'localhost' || hostname === '127.0.0.1';
+  const isLocalDifferentPort = (hostname === 'localhost' || hostname === '127.0.0.1') && port !== '3000';
 
-  if (isLocal) {
-    return port === '3000' ? '/api/try-on' : 'http://localhost:3000/api/try-on';
+  if (isLocalDifferentPort) {
+    return 'http://localhost:3000/api/try-on';
   }
 
-  if (LIVE_API_BASE) {
-    return LIVE_API_BASE.replace(/\/$/, '') + '/api/try-on';
-  }
-
-  return 'http://localhost:3000/api/try-on';
+  return '/api/try-on'; // same-origin: works for :3000 locally AND for Render
 }
 
 function getHealthUrl() {
